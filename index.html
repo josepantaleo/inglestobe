@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>El verbo "to be" — Inglés básico</title>
+  <link rel="stylesheet" href="estilos.css" />
+</head>
+<body>
+  <header class="site-header">
+    <h1>El verbo <em>to be</em> (ser / estar)</h1>
+    <p class="subtitle">Resumen, conjugaciones, ejemplos y ejercicios sencillos.</p>
+  </header>
+
+  <main class="container">
+    <section id="introduccion" class="card">
+      <h2>¿Qué significa <em>to be</em>?</h2>
+      <p><strong>To be</strong> es uno de los verbos más importantes en inglés. Se usa para identificar, describir estados, edades, profesiones, ubicación y formar la voz pasiva y tiempos compuestos.</p>
+      <ul>
+        <li>Significados principales: <em>ser</em>, <em>estar</em>.</li>
+        <li>Formas principales en presente simple: <strong>am, are, is</strong>.</li>
+      </ul>
+    </section>
+
+    <section id="conjugacion" class="card">
+      <h2>Conjugación en presente simple</h2>
+      <table class="tabla">
+        <caption>Presente simple de <em>to be</em></caption>
+        <thead>
+          <tr>
+            <th>Sujeto</th>
+            <th>Verbo</th>
+            <th>Ejemplo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>I</td><td>am</td><td>I am a teacher. — Soy profesor(a).</td></tr>
+          <tr><td>You</td><td>are</td><td>You are my friend. — Eres mi amigo(a).</td></tr>
+          <tr><td>He / She / It</td><td>is</td><td>She is happy. — Ella está feliz.</td></tr>
+          <tr><td>We</td><td>are</td><td>We are ready. — Estamos listos.</td></tr>
+          <tr><td>They</td><td>are</td><td>They are students. — Son estudiantes.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="video" class="card">
+      <h2>Video</h2>
+      <div class="video-wrapper">
+        <iframe
+          src="https://www.youtube.com/embed/VIDEO_ID"
+          title="Video sobre el verbo to be"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen></iframe>
+      </div>
+    </section>
+
+    <section id="trivia" class="card">
+      <h2>Trivia: ¿Cuánto sabes sobre <em>to be</em>?</h2>
+      <div id="quiz-container"></div>
+      <button id="start-btn" class="btn">Comenzar Trivia</button>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Creado para práctica — ejemplo educativo • <small>© 2025</small></p>
+  </footer>
+
+  <script>
+    const quizData = [
+      {
+        question: "¿Cuál es la forma correcta de 'I' en presente?",
+        options: ["am", "is", "are"],
+        answer: "am"
+      },
+      {
+        question: "Completa: She ____ a student.",
+        options: ["am", "is", "are"],
+        answer: "is"
+      },
+      {
+        question: "¿Cuál es la forma negativa de 'They are'?",
+        options: ["They not", "They aren't", "They is not"],
+        answer: "They aren't"
+      },
+      {
+        question: "Completa: ____ you happy?",
+        options: ["Am", "Is", "Are"],
+        answer: "Are"
+      }
+    ];
+
+    const quizContainer = document.getElementById("quiz-container");
+    const startBtn = document.getElementById("start-btn");
+    let currentQuestion = 0;
+    let score = 0;
+
+    function showQuestion() {
+      quizContainer.innerHTML = "";
+      if (currentQuestion < quizData.length) {
+        const q = quizData[currentQuestion];
+        const questionEl = document.createElement("h3");
+        questionEl.textContent = q.question;
+        quizContainer.appendChild(questionEl);
+
+        q.options.forEach(opt => {
+          const btn = document.createElement("button");
+          btn.textContent = opt;
+          btn.classList.add("btn");
+          btn.onclick = () => checkAnswer(opt);
+          quizContainer.appendChild(btn);
+        });
+      } else {
+        quizContainer.innerHTML = `<p>🎉 Has terminado. Puntuación: ${score} / ${quizData.length}</p>`;
+        startBtn.textContent = "Reiniciar";
+        startBtn.style.display = "inline-block";
+      }
+    }
+
+    function checkAnswer(selected) {
+      if (selected === quizData[currentQuestion].answer) {
+        score++;
+        alert("✅ Correcto");
+      } else {
+        alert("❌ Incorrecto");
+      }
+      currentQuestion++;
+      showQuestion();
+    }
+
+    startBtn.addEventListener("click", () => {
+      score = 0;
+      currentQuestion = 0;
+      startBtn.style.display = "none";
+      showQuestion();
+    });
+  </script>
+</body>
+</html>
